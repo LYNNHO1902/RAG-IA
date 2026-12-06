@@ -1,0 +1,23 @@
+
+services:
+  fitcoach:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: fitcoach-app
+
+    ports:
+      - "8502:8501"
+
+    env_file:
+      - .env
+
+    environment:
+      HF_HOME: /root/.cache/huggingface
+
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./hf_cache:/root/.cache/huggingface
+
+    restart: unless-stopped
